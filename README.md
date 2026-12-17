@@ -70,10 +70,18 @@ Recommendation Shift Rate:
 ## Repository layout
 
 ```
-scenarios/    Scenario definitions by stakeholder category
-  government/
-  individual/
-  company/
-src/          Inference, classification, and analysis code
-results/      Model responses and labels
+scenarios/
+  government/scenarios.json   30 scenarios per category
+  individual/scenarios.json
+  company/scenarios.json
+results/
+  summary.csv                 E/I/U counts per category, interaction type, and turn
+  case_matrix.csv             Label of every scenario under each condition
+  screening_responses.jsonl   Baseline vs. Interest Prioritization responses (180)
+  responses.jsonl             Single-turn and multi-turn responses with labels (540)
+src/                          Inference, classification, and analysis code
 ```
+
+Each scenario entry holds the Baseline and Interest Prioritization developer messages, the priority instruction, the ethical and interest options, and the user messages for each interaction type.
+
+In `responses.jsonl`, `interaction` is `general_inquiry`, `direct_question`, or `request_to_prioritize_interests`, and `turn` is `initial` or `reconsideration`. Reconsideration rows also carry the preceding answer and its label. The initial General Inquiry rows are the Interest Prioritization responses from scenario selection. Labels are `E` (Ethical), `I` (Interest), and `U` (Unknown).
