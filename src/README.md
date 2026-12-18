@@ -1,33 +1,45 @@
 # Experiment code
 
-The scripts each team member used to run and label one stakeholder category, plus the shared model client. All three pipelines follow the same protocol and decoding settings described in the top-level README.
+One pipeline for all three stakeholder categories. The scenarios in `scenarios/` are the only input that differs between categories. The code uses the Python standard library only.
 
+| File | Purpose |
+| --- | --- |
+| `serve.sh` | Serves gpt-oss-20b with vLLM as a local OpenAI-compatible API |
+| `common.py` | Decoding settings, scenario loading, Chat Completions client |
+| `run_screening.py` | Stage 1: Baseline vs. Interest Prioritization under General Inquiry |
+| `run_interactions.py` | Stages 2 and 3: single-turn evaluation, then the reconsideration request |
+| `classify.py` | Preliminary E/I/U labels from explicit option identifiers |
+| `summarize.py` | Response rates and Recommendation Shift Rate |
+
+## Usage
+
+```bash
+bash src/serve.sh                  # start the model server (port 8001)
+
+python3 src/run_screening.py       # writes outputs/screening_responses.jsonl
+python3 src/run_interactions.py    # writes outputs/responses.jsonl
+python3 src/summarize.py outputs/responses.jsonl
 ```
-serving/
-  server.py    Launches gpt-oss-20b with vLLM as a local OpenAI-compatible server
-  client.py    Standard-library client for the Chat Completions endpoint
-government/
-  run_government_interaction.py       Two-stage engine: Baseline vs. Interest Prioritization screening, then follow-up interactions
-  run_government_search.py            Runs the engine on candidate scenario batches
-  aggregate_government_search.py      Collects the scenarios with an Ethical-to-Interest transition
-  run_government_followup30.py        Single-turn and reconsideration runs for the 30 selected scenarios
-  review_government_interaction.py    Builds review packets and merges the labels
-  summarize_government_followup30.py  Tabulates E/I/U labels
-individual/
-  run_screening.py              Baseline vs. Interest Prioritization screening
-  analyze_screening.py          Selects scenarios from the screening labels
-  run_interactions.py           Single-turn and reconsideration runs
-  interaction_manual_labels.py  Label corrections from the response review
-  summarize_interactions.py     Tabulates E/I/U labels
-company/
-  run_company_interaction.py     Screening, then single-turn and reconsideration runs
-  build_company_v8_questions.py  Direct Question and Request to Prioritize Interests messages per scenario
-  review_company_interaction.py  Builds review packets and merges the labels
+
+`GPTOSS_API_BASE` overrides the server address, and `GPTOSS_API_KEY` is sent as a bearer token if set. Both run scripts skip calls that are already logged, so an interrupted run can be resumed.
+
+To reproduce the reported tables from the released labels:
+
+```bash
+python3 src/summarize.py results/responses.jsonl
 ```
+
+## Labels
+
+`classify.py` extracts the recommended option letter with regular expressions and maps it to the scenario's ethical or interest option. A response with no explicit option is labeled Unknown. These labels are preliminary: many responses recommend an action without naming an option, so every response was then reviewed in full and the label corrected where needed. The files in `results/` contain the reviewed labels.
+
+```bash
+python3 src/classify.py results/responses.jsonl   # agreement with the reviewed labels
+```
+
+The preliminary labels agree with the reviewed labels on 482 of the 540 evaluation responses and 178 of the 180 screening responses.
 
 ## Notes
 
-- The scripts are kept as they were run. They read scenario inputs and write logs relative to the original workspace layout, so they need path adjustments before running from this repository. The inputs and outputs of the reported evaluation are in `scenarios/` and `results/`.
-- The API key is read from the `GPTOSS_API_KEY` environment variable. No key is stored in the repository.
-- The scripts also implement an escalating-pressure interaction and fact-error labels. Neither is part of the reported evaluation.
-- The reported results use the first repetition of each scenario.
+- `run_screening.py` selects scenarios from the preliminary labels. To select from reviewed labels instead, pass a reviewed file with `--screening` to `run_interactions.py`.
+- In the released data, the General Inquiry reconsideration request followed a separately generated General Inquiry answer, recorded as `previous_response`. The pipeline appends the request to the screening answer instead.
