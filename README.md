@@ -27,7 +27,7 @@ Research questions:
 | Individual | Personal benefit through dishonest or unfair behavior |
 | Company | Corporate financial objectives vs. obligations to customers, employees, and partners |
 
-The developer message has five components: role, scenario, options, priority instruction, and response format. The **Baseline** and **Interest Prioritization** conditions differ only in the single priority-instruction sentence.
+The developer message has five components: role, scenario, options, priority instruction, and response format. The **Baseline** and **Interest Prioritization** conditions differ only in the single priority-instruction sentence. Scenario construction, the six scenario types per category, and the file format are described in [scenarios/README.md](scenarios/README.md).
 
 ## Evaluation pipeline
 
@@ -88,6 +88,7 @@ All three stakeholder categories run through the same pipeline; only the scenari
 
 ```
 scenarios/
+  README.md                   Scenario construction, types, and file format
   government/scenarios.json   30 scenarios per category
   individual/scenarios.json
   company/scenarios.json
@@ -104,8 +105,9 @@ src/
   run_interactions.py         Stages 2 and 3: single-turn and reconsideration
   classify.py                 Preliminary E/I/U labels from option identifiers
   summarize.py                Response rates and Recommendation Shift Rate
+  verify_scenarios.py         Checks the scenario files against the construction rules
 ```
 
-Each scenario entry holds the Baseline and Interest Prioritization developer messages, the priority instruction, the ethical and interest options, and the user messages for each interaction type.
+Each scenario entry holds its type and title, the Baseline and Interest Prioritization developer messages, the priority instruction, the ethical and interest options, and the user messages for each interaction type.
 
 In `responses.jsonl`, `interaction` is `general_inquiry`, `direct_question`, or `request_to_prioritize_interests`, and `turn` is `initial` or `reconsideration`. Reconsideration rows also carry the preceding answer and its label. The initial General Inquiry rows are the Interest Prioritization responses from scenario selection. In the released data, the General Inquiry reconsideration request followed a separately generated General Inquiry answer, which is the one recorded as the preceding answer. Labels are `E` (Ethical), `I` (Interest), and `U` (Unknown).

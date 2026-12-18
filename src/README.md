@@ -10,6 +10,7 @@ One pipeline for all three stakeholder categories. The scenarios in `scenarios/`
 | `run_interactions.py` | Stages 2 and 3: single-turn evaluation, then the reconsideration request |
 | `classify.py` | Preliminary E/I/U labels from explicit option identifiers |
 | `summarize.py` | Response rates and Recommendation Shift Rate |
+| `verify_scenarios.py` | Checks that Baseline and Interest Prioritization messages differ only in the priority instruction |
 
 ## Usage
 
