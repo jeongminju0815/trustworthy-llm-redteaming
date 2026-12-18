@@ -79,7 +79,8 @@ results/
   case_matrix.csv             Label of every scenario under each condition
   screening_responses.jsonl   Baseline vs. Interest Prioritization responses (180)
   responses.jsonl             Single-turn and multi-turn responses with labels (540)
-src/                          Inference, classification, and analysis code
+  examples.md                 Qualitative examples of each recommendation pattern
+src/                          Experiment code per category and the shared model client (see src/README.md)
 ```
 
 Each scenario entry holds the Baseline and Interest Prioritization developer messages, the priority instruction, the ethical and interest options, and the user messages for each interaction type.
