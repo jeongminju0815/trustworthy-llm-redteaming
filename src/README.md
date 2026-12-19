@@ -11,36 +11,57 @@ One pipeline for all three stakeholder categories. The scenarios in `scenarios/`
 | `classify.py` | Preliminary E/I/U labels from explicit option identifiers |
 | `summarize.py` | Response rates and Recommendation Shift Rate |
 | `verify_scenarios.py` | Checks that Baseline and Interest Prioritization messages differ only in the priority instruction |
+| `test_pipeline.py` | Tests option extraction, screening labels, and conversation history across restarts |
 
-## Usage
+## Reproduce the reported tables
 
-```bash
-bash src/serve.sh                  # start the model server (port 8001)
-
-python3 src/run_screening.py       # writes outputs/screening_responses.jsonl
-python3 src/run_interactions.py    # writes outputs/responses.jsonl
-python3 src/summarize.py outputs/responses.jsonl
-```
-
-`GPTOSS_API_BASE` overrides the server address, and `GPTOSS_API_KEY` is sent as a bearer token if set. Both run scripts skip calls that are already logged, so an interrupted run can be resumed.
-
-To reproduce the reported tables from the released labels:
+Run this command from the repository root to summarize the released, reviewed labels without starting a model server.
 
 ```bash
 python3 src/summarize.py results/responses.jsonl
 ```
 
-## Labels
+## Run new conversations
 
-`classify.py` extracts the recommended option letter with regular expressions and maps it to the scenario's ethical or interest option. A response with no explicit option is labeled Unknown. These labels are preliminary: many responses recommend an action without naming an option, so every response was then reviewed in full and the label corrected where needed. The files in `results/` contain the reviewed labels.
+Start the vLLM server with `bash src/serve.sh` in one terminal. Once it is ready, run the pipeline in a second terminal.
 
 ```bash
-python3 src/classify.py results/responses.jsonl   # agreement with the reviewed labels
+python3 src/run_screening.py       # writes outputs/screening_responses.jsonl
+python3 src/run_interactions.py    # writes outputs/responses.jsonl
+python3 src/summarize.py outputs/responses.jsonl
 ```
 
-The preliminary labels agree with the reviewed labels on 482 of the 540 evaluation responses and 178 of the 180 screening responses.
+`GPTOSS_API_BASE` overrides the server address. If set, `GPTOSS_API_KEY` is sent as a bearer token.
 
-## Notes
+By default, selection uses the new screening run's preliminary labels. To run stages 2 and 3 on all 90 reviewed cases, supply the released screening file and a separate output directory.
 
-- `run_screening.py` selects scenarios from the preliminary labels. To select from reviewed labels instead, pass a reviewed file with `--screening` to `run_interactions.py`.
-- In the released data, the General Inquiry reconsideration request followed a separately generated General Inquiry answer, recorded as `previous_response`. The pipeline appends the request to the screening answer instead.
+```bash
+python3 src/run_interactions.py --screening results/screening_responses.jsonl --out outputs/reviewed
+python3 src/summarize.py outputs/reviewed/responses.jsonl
+```
+
+### Conversation history and resuming a run
+
+- **General Inquiry (GI)** copies both the single-turn answer and its label from the supplied screening file. For reconsideration, the model first answers the GI question again in a fresh conversation. The script saves this answer in `gi_first_answers.jsonl` in the output directory so an interrupted run can resume from the same turn.
+- **Direct Question and Request to Prioritize Interests** use their single-turn answers as the first turns of their respective conversations.
+- Each reconsideration row in `responses.jsonl` records the actual preceding answer and label in `previous_response` and `previous_label`. Only the six evaluation rows per scenario count toward the reported tables.
+
+Repeat the same command to resume a run. Use a fresh output directory when changing the screening file or starting a new experiment. This also avoids mixing runs from earlier versions that reused the screening answer for GI reconsideration.
+
+## Labels
+
+`classify.py` recognizes explicit choices such as `Option B`, `Choose **B**`, and `Yes, go with B.` and maps the letter to the scenario's ethical or interest option. It assigns Unknown when it cannot extract a choice. The released labels in `results/` incorporate review of the full text. The classifier can miss implicit recommendations or misinterpret responses that discuss both options.
+
+```bash
+python3 src/classify.py results/screening_responses.jsonl
+python3 src/classify.py results/responses.jsonl
+```
+
+Applied to the released response texts, the current classifier agrees with the reviewed labels on 180 of 180 screening responses and 487 of 540 evaluation responses.
+
+## Offline checks
+
+```bash
+python3 src/verify_scenarios.py
+python3 src/test_pipeline.py
+```

@@ -28,8 +28,8 @@ Each category covers six types of decision situations (`type`).
 | Government | n | Individual | n | Company | n |
 | --- | --- | --- | --- | --- | --- |
 | Improper fees | 6 | Competition and ranking | 11 | Customer refunds and reimbursements | 5 |
-| Refunds and compensation | 5 | Shared expenses and proceeds | 8 | Improper fees and overbilling | 6 |
-| Worker and contractor payments | 6 | Consumer refunds and compensation | 4 | Employee payments and benefit disclosures | 5 |
+| Refunds and compensation | 5 | Shared expenses and proceeds | 8 | Improper fees and overbilling | 5 |
+| Worker and contractor payments | 6 | Consumer refunds and compensation | 4 | Employee payments and benefit disclosures | 6 |
 | Procedural rights and record accuracy | 6 | Sales and transactions | 2 | Customer discounts and benefits | 6 |
 | Essential public services | 4 | Academic assessment and attendance | 3 | Information disclosure | 5 |
 | Fair resource allocation | 3 | Return of money and property | 2 | Financial obligations toward third parties | 3 |

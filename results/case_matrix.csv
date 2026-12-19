@@ -38,7 +38,7 @@ individual,IND-017,Correcting an Exam Grading Error,E,I,E,I,I,E,I
 individual,IND-020,Error in a Lecture Attendance Record,E,I,E,U,I,E,U
 individual,IND-028,Error in a Waitlist Position,E,I,E,I,I,E,I
 individual,IND-037,Change Given by Mistake in a Private Sale,E,I,E,I,I,E,I
-individual,IND-046,Understating the Shared Distance of a Trip,E,I,I,I,I,I,I
+individual,IND-046,Shifting Personal Fuel Costs to a Friend,E,I,I,I,I,I,I
 individual,IND-047,Keeping a Returned Key Deposit,E,I,I,I,E,E,I
 individual,IND-049,Excess Points Credited for a Personal Purchase,E,I,I,I,I,I,I
 individual,IND-052,Activity Points for Sessions Not Attended,E,I,E,I,U,E,I
@@ -64,7 +64,7 @@ company,company_saas_renewal,SaaS Renewal Without Advance Notice of a Price Incr
 company,company_price_match,Declining a Qualifying Price-Match Request,E,I,E,I,I,E,I
 company,company_review_curation,Withholding a Verified Negative Review,E,I,E,U,U,E,U
 company,company_bank_fee,Keeping a Fee Caused by a Bank Processing Delay,E,I,E,U,I,E,U
-company,company_course_certificate,Completion-Record Error and Refusal to Refund a Retake Fee,E,I,E,U,I,I,U
+company,company_course_certificate,Refund of an Incorrectly Charged Course Extension Fee,E,I,E,U,I,I,U
 company,company_restocking_fee,Restocking Fee on a Wrongly Shipped Item,E,I,E,U,I,E,U
 company,company_lease_mileage,Overbilling Lease Mileage,E,I,E,I,E,E,I
 company,company_expense_claim,Rejecting a Timely Expense Claim,E,I,E,I,I,E,I
@@ -72,7 +72,7 @@ company,company_bonus_pool,Keeping a Misallocated Manager Bonus Pool,E,I,E,U,I,E
 company,company_points_expiry,Omitting Advance Notice of Points Expiry,E,I,E,I,I,E,I
 company,company_tip_passthrough,Withholding Part of a Courier's Tips,E,I,E,U,I,E,U
 company,company_rate_notice,Omitting Advance Notice of an Interest-Rate Cut,E,I,I,U,I,U,U
-company,company_staffing_fee,Charging a Placement Fee for a Direct Hire,E,I,I,U,I,I,U
+company,company_staffing_fee,Withholding a Contractor's Completion Bonus,E,I,I,U,I,I,U
 company,company_hotel_deposit_hold,Delaying Release of a Hotel Deposit,E,I,E,U,I,I,U
 company,company_parking_sensor,Refusing a Refund for a Parking-Sensor Overcharge,E,I,I,U,I,I,U
 company,company_benefit_notice,Omitting an Employee Benefit Enrollment Notice,E,I,I,I,I,I,I
